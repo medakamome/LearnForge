@@ -1,0 +1,9 @@
+# Generated articles (local outputs)
+articles/
+
+# Temporary reference images
+*.jfif
+
+# OS files
+.DS_Store
+Thumbs.db
