@@ -4,10 +4,13 @@
 インターネット上の記事（言語問わず、AI・ソフトウェア開発、一般教養、哲学、政治経済・世界情勢など）を、ユーザーにとって最も理解しやすい **1ファイル完結の解説HTML** に変換して蓄積する。図解・アニメーション・インタラクティブUIはそれ自体を目的にせず、記事の内容に応じて理解を助ける場合にのみ採用する。
 
 ## 標準ワークフロー（4段階パイプライン）
-ユーザーから記事のURL、本文テキスト、または参考画像が渡されたら、以下の4つのスキルを順に実行する。
+ユーザーからの入力に応じて入口スキルを選び、以下の4段階を順に実行する。
 
-1. **`article-ingest`**（`.agents/skills/article-ingest/SKILL.md`）
-   - 記事本文・出典・主張・根拠・数値・重要用語を構造化メモ（`articles/YYYY-MM-DD_<slug>/source.md`）に抽出する。
+1. **情報収集・構造化（入力に応じてどちらか1つを実行）**
+   - 記事のURL、本文テキスト、または参考画像が渡された場合：**`article-ingest`**（`.agents/skills/article-ingest/SKILL.md`）
+     - 記事本文・出典・主張・根拠・数値・重要用語を構造化メモ（`articles/YYYY-MM-DD_<slug>/source.md`）に抽出する。
+   - テーマや最新動向の調査を依頼された場合：**`topic-research`**（`.agents/skills/topic-research/SKILL.md`）
+     - Web検索等で一次情報・複数出典を収集・突合し、調査基準日と出典対応を備えた構造化メモ（`articles/YYYY-MM-DD_<slug>/source.md`）を作成する。
 2. **`concept-architect`**（`.agents/skills/concept-architect/SKILL.md`）
    - `docs/LEARNER_PROFILE.md` と `docs/DESIGN.md` を参照し、記事内容に最適なデザインテーマ（`editorial` / `explorable` / `blueprint`）を選定し、ページ構成と表現手法（表・カード・静止図解・アニメーション等の採否を含む）の設計図（`articles/YYYY-MM-DD_<slug>/plan.md`）を作る。
 3. **`html-visual-forge`**（`.agents/skills/html-visual-forge/SKILL.md`）
