@@ -1,0 +1,67 @@
+<!-- =========================================================================
+     LearnForge Structured Metadata Reference (<head> 内に標準配置)
+     - すべての生成 index.html の <head> に <meta> と JSON-LD を埋め込む。
+     - 外部ポータルや検索ツールが HTML 本文を推測パースせずに
+       タイトル・要約・カテゴリ・タグ・日付・テーマ・出典を取得できるようにする。
+     - ローカルパスや非公開メモなど機密情報は含めないこと。
+     ========================================================================= -->
+
+<meta name="description" content="記事の核心を1〜2文（80〜160文字目安）で要約した説明文。">
+<meta name="keywords" content="タグ1, タグ2, タグ3, タグ4">
+<meta name="learnforge:theme" content="editorial">
+<meta name="learnforge:profile" content="tech">
+<meta name="learnforge:category" content="AI開発">
+<meta name="learnforge:source-type" content="article">
+<meta name="learnforge:date" content="2026-12-29">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "inLanguage": "ja",
+  "headline": "記事の日本語タイトル",
+  "description": "記事の核心を1〜2文（80〜160文字目安）で要約した説明文。",
+  "datePublished": "2026-12-29",
+  "articleSection": "AI開発",
+  "keywords": [
+    "タグ1",
+    "タグ2",
+    "タグ3",
+    "タグ4"
+  ],
+  "isBasedOn": [
+    {
+      "@type": "CreativeWork",
+      "name": "元記事タイトルまたは出典タイトル",
+      "url": "https://example.com/source-article"
+    }
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "learnforge:theme",
+      "value": "editorial"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "learnforge:profile",
+      "value": "tech"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "learnforge:sourceType",
+      "value": "article"
+    }
+  ]
+}
+</script>
+
+<!--
+  フィールド指針:
+  - learnforge:theme      : "editorial" | "explorable" | "blueprint"
+  - learnforge:profile    : "tech" | "humanities-social"
+  - learnforge:sourceType : "article"（article-ingest由来）| "topic-research"（topic-research由来）
+  - datePublished / learnforge:date : YYYY-MM-DD（topic-research の場合は調査基準日、article-ingest の場合は生成日）
+  - isBasedOn             : URL が無いテキスト/画像入力の場合は url を省略し name のみ記載可。
+                            topic-research の場合は主要出典を複数配列で列挙する。
+-->

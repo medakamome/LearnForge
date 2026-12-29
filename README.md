@@ -18,6 +18,7 @@ LearnForge/
 │   ├── DESIGN.md                      # 3テーマのデザイン規約・タイポグラフィ・UI基準
 │   ├── LEARNER_PROFILE.md             # 読解・解説の粒度、構成、多言語翻訳・文章品質ルール
 │   └── templates/                     # 単一HTMLへインライン展開する基準リファレンス
+│       ├── head-meta.html             # <head> 内 <meta>・JSON-LD 構造化メタデータ基準
 │       ├── theme-tokens.css           # 3テーマの公式トークン・和文組版・印刷CSS
 │       └── tooltip-ui.html            # 専門用語ツールチップ＋ON/OFFトグル基準実装
 ├── scripts/

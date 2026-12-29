@@ -23,7 +23,7 @@ description: >-
 node scripts/lint-html.mjs articles/YYYY-MM-DD_<slug>
 ```
 
-- 外部JS/CSS依存の混入、インラインJSの構文エラー、禁止CSS（`text-wrap: balance` 等）、SVGの `viewBox` / 最小 `12px` フォント、ツールチップと `tooltips-off` / `aria-pressed` / `TERM_DICT` の整合性、AI臭表現、`source.md` との調査基準日・出典リンク・出典ID（`[S1]` 等）の機械チェックを一括で検出する。
+- 外部JS/CSS依存の混入、インラインJSの構文エラー、構造化メタデータ（`<meta>`・JSON-LD の構文と必須項目）、禁止CSS（`text-wrap: balance` 等）、SVGの `viewBox` / 最小 `12px` フォント、ツールチップと `tooltips-off` / `aria-pressed` / `TERM_DICT` の整合性、AI臭表現、`source.md` との調査基準日・出典リンク・出典ID（`[S1]` 等）の機械チェックを一括で検出する。
 - **`ERROR` は必ず 0 件にする**。`WARN` が出た場合は内容を確認し、意図的な例外でない限り解消してから次へ進む。
 
 ### 2. 内容・出典の整合性チェック（`source.md` / `plan.md` との突き合わせ）

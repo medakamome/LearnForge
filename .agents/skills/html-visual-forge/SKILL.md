@@ -12,10 +12,11 @@ description: >-
 ## 事前読み込み（必須）
 1. `docs/DESIGN.md`
 2. `docs/LEARNER_PROFILE.md`
-3. `docs/templates/theme-tokens.css`（選定テーマのカラートークン・和文組版・印刷CSSの基準リファレンス）
-4. `docs/templates/tooltip-ui.html`（`plan.md` でツールチップを採用する場合のみ参照）
-5. `articles/YYYY-MM-DD_<slug>/source.md`
-6. `articles/YYYY-MM-DD_<slug>/plan.md`
+3. `docs/templates/head-meta.html`（`<head>` 内に埋め込む `<meta>`・JSON-LD 構造化メタデータの基準リファレンス）
+4. `docs/templates/theme-tokens.css`（選定テーマのカラートークン・和文組版・印刷CSSの基準リファレンス）
+5. `docs/templates/tooltip-ui.html`（`plan.md` でツールチップを採用する場合のみ参照）
+6. `articles/YYYY-MM-DD_<slug>/source.md`
+7. `articles/YYYY-MM-DD_<slug>/plan.md`
 
 > [!NOTE]
 > `docs/templates/` の内容は必ず生成先の単一 `index.html` 内にインライン展開して使うこと（外部ファイル参照にしない）。
@@ -25,9 +26,10 @@ description: >-
 
 ## 実装ルール
 
-### 1. 単一ファイル完結・オフライン動作
+### 1. 単一ファイル完結・オフライン動作・構造化メタデータ
 - HTML / CSS（`<style>`） / JavaScript（`<script>`）をすべて1つの `index.html` に収める。
 - 外部JS/CSSフレームワークには依存しない。日本語の美しさを高める Google Fonts（`Shippori Mincho` / `Noto Sans JP` / `JetBrains Mono`、`display=swap`）はプログレッシブに読み込み、オフライン時も OS 標準の上質フォント（`BIZ UDPMincho` / `BIZ UDPGothic` / `Cascadia Mono` 等）へ崩れなくフォールバックさせること。
+- **構造化メタデータの埋め込み**：`docs/templates/head-meta.html` に従い、`<head>` 内に `<meta name="description">`, `<meta name="keywords">`, `<meta name="learnforge:*">`（`theme` / `profile` / `category` / `source-type` / `date`）および Schema.org 準拠の JSON-LD（`<script type="application/ld+json">`）を必ず出力する（ローカルパス等の機密情報は含めない）。
 
 ### 2. テーマ規約と日本語組版の忠実な適用
 - `plan.md` で選ばれたテーマ（`editorial` / `explorable` / `blueprint`）のカラー変数、背景パターン、タイポグラフィ、ボーダー質感を `docs/DESIGN.md` に沿って実装する。

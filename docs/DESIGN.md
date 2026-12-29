@@ -78,4 +78,5 @@ LearnForgeでは **ライト基調の3つのデザインテーマ** を用意し
 - **レスポンシブ対応**：PC（1280px幅）とモバイル（375px幅）の両方で横スクロール崩れが起きないようにする。幅広のSVGや表は `overflow-x: auto` コンテナで包む。
 - **SVGの可読性**：SVG内の `<text>` は最小 `12px` 以上とし、ノード枠と文字が重ならない十分な余白を確保する。
 - **印刷配慮**：`@media print` で不要な再生ボタンを隠し、紙面としても読みやすく整える。
+- **構造化メタデータの標準埋め込み**：すべての `index.html` の `<head>` に `docs/templates/head-meta.html` に沿った `<meta>`（`description` / `keywords` / `learnforge:*`）と JSON-LD（`<script type="application/ld+json">`）を埋め込み、外部ツールからの取り込みや検索を正確に行えるようにする。
 - **基準リファレンスの活用**：3テーマ共通のトークン定義・和文組版ベースは `docs/templates/theme-tokens.css`、専門用語ツールチップ＋ON/OFFトグルの基準実装は `docs/templates/tooltip-ui.html` を参照し、単一 `index.html` 内にインライン展開して実装する（トークン名やアクセシビリティ仕様のブレを防ぐ）。

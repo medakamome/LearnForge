@@ -8,5 +8,6 @@
 - **トークン名を統一する**：選定したテーマ（`editorial` / `explorable` / `blueprint`）のブロックを `theme-tokens.css` からそのままコピーし、記事固有のレイアウト CSS をその下に書き足す。
 
 ## ファイル一覧
+- `head-meta.html`：`<head>` 内に標準埋め込みする `<meta>` タグ（`description` / `keywords` / `learnforge:*`）と Schema.org 準拠 JSON-LD（`application/ld+json`）の基準リファレンス
 - `theme-tokens.css`：3テーマの公式カラートークン、Google Fonts 読み込みタグ例、日本語組版ベース、レスポンシブ表／SVGラッパー、`<details>` アコーディオン、`@media print` ルール
 - `tooltip-ui.html`：専門用語・固有名詞ホバーツールチップ＋ページ上部「用語ツールチップ ON / OFF」トグル（`aria-pressed`、`body.tooltips-off`、キーボードフォーカス・タップ・Escape・画面端はみ出し防止・印刷非表示）の基準実装

@@ -19,6 +19,11 @@ const ALLOWED_EXTERNAL_STYLE_HOSTS = new Set([
   "fonts.gstatic.com"
 ]);
 
+const ALLOWED_THEMES = new Set(["editorial", "explorable", "blueprint"]);
+const ALLOWED_PROFILES = new Set(["tech", "humanities-social"]);
+const ALLOWED_SOURCE_TYPES = new Set(["article", "topic-research"]);
+const ISO_DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
 const AI_SMELL_PATTERNS = [
   { label: "空疎な結び（「いかがでしたでしょうか」）", regex: /いかがでしたでしょうか/g },
   { label: "空疎な進行予告（「本記事では〜をご紹介します」）", regex: /本記事では[^。\n]{0,40}をご紹介します/g },
@@ -153,8 +158,38 @@ function lintHtmlFile(htmlPath) {
     addError("html-title", "<title> が空または未設定です。");
   }
 
+  // 1b. Structured metadata (<meta> and JSON-LD)
+  const metaMap = new Map();
+  const metaTagRegex = /<meta\b([^>]*)>/gi;
+  let metaMatch;
+  while ((metaMatch = metaTagRegex.exec(html)) !== null) {
+    const attrs = metaMatch[1];
+    const name = (extractAttr(attrs, "name") || "").toLowerCase();
+    const content = (extractAttr(attrs, "content") || "").trim();
+    if (name) {
+      metaMap.set(name, content);
+    }
+  }
+
+  if (!metaMap.get("description")) {
+    addWarn("meta-description-missing", '<meta name="description"> が設定されていません。');
+  }
+  if (metaMap.has("learnforge:theme") && !ALLOWED_THEMES.has(metaMap.get("learnforge:theme"))) {
+    addError("meta-theme-invalid", `learnforge:theme の値が不正です: "${metaMap.get("learnforge:theme")}"（editorial / explorable / blueprint）。`);
+  }
+  if (metaMap.has("learnforge:profile") && !ALLOWED_PROFILES.has(metaMap.get("learnforge:profile"))) {
+    addError("meta-profile-invalid", `learnforge:profile の値が不正です: "${metaMap.get("learnforge:profile")}"（tech / humanities-social）。`);
+  }
+  if (metaMap.has("learnforge:source-type") && !ALLOWED_SOURCE_TYPES.has(metaMap.get("learnforge:source-type"))) {
+    addError("meta-source-type-invalid", `learnforge:source-type の値が不正です: "${metaMap.get("learnforge:source-type")}"（article / topic-research）。`);
+  }
+  if (metaMap.has("learnforge:date") && !ISO_DATE_ONLY.test(metaMap.get("learnforge:date"))) {
+    addError("meta-date-invalid", `learnforge:date は YYYY-MM-DD 形式で指定してください: "${metaMap.get("learnforge:date")}"。`);
+  }
+
   // 2. Single-file self-containment (no external JS/CSS dependencies except Google Fonts)
   const scriptBlocks = extractBlocks(html, "script");
+  const jsonLdBlocks = [];
   for (const block of scriptBlocks) {
     const src = extractAttr(block.attrs, "src");
     if (src) {
@@ -162,8 +197,12 @@ function lintHtmlFile(htmlPath) {
       continue;
     }
     const type = (extractAttr(block.attrs, "type") || "").toLowerCase();
+    if (type === "application/ld+json") {
+      jsonLdBlocks.push(block.content.trim());
+      continue;
+    }
     if (type && type !== "text/javascript" && type !== "module") {
-      continue; // e.g., application/ld+json
+      continue;
     }
     const code = block.content.trim();
     if (code) {
@@ -172,6 +211,46 @@ function lintHtmlFile(htmlPath) {
         new Function(code);
       } catch (err) {
         addError("js-syntax", `インライン <script> に構文エラーがあります: ${err.message}`);
+      }
+    }
+  }
+
+  if (jsonLdBlocks.length === 0) {
+    addWarn("meta-jsonld-missing", '構造化メタデータ（<script type="application/ld+json">）が未設定です（docs/templates/head-meta.html 参照）。');
+  } else {
+    for (const rawJson of jsonLdBlocks) {
+      try {
+        const data = JSON.parse(rawJson);
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          addError("meta-jsonld-schema", "JSON-LD のルートはオブジェクトである必要があります。");
+          continue;
+        }
+        if (typeof data["@context"] !== "string" || !data["@context"].includes("schema.org")) {
+          addError("meta-jsonld-schema", 'JSON-LD の "@context" に "https://schema.org" を指定してください。');
+        }
+        if (typeof data["@type"] !== "string" || !data["@type"].trim()) {
+          addError("meta-jsonld-schema", 'JSON-LD の "@type" が未設定です。');
+        }
+        if (typeof data.headline !== "string" || !data.headline.trim()) {
+          addError("meta-jsonld-schema", 'JSON-LD の "headline" が未設定です。');
+        }
+        if (typeof data.description !== "string" || !data.description.trim()) {
+          addError("meta-jsonld-schema", 'JSON-LD の "description" が未設定です。');
+        }
+        if (typeof data.datePublished !== "string" || !ISO_DATE_ONLY.test(data.datePublished)) {
+          addError("meta-jsonld-schema", 'JSON-LD の "datePublished" は YYYY-MM-DD 形式で指定してください。');
+        }
+        if (typeof data.articleSection !== "string" || !data.articleSection.trim()) {
+          addError("meta-jsonld-schema", 'JSON-LD の "articleSection"（カテゴリ）が未設定です。');
+        }
+        const validKeywords =
+          (Array.isArray(data.keywords) && data.keywords.length > 0 && data.keywords.every((k) => typeof k === "string" && k.trim())) ||
+          (typeof data.keywords === "string" && data.keywords.trim().length > 0);
+        if (!validKeywords) {
+          addError("meta-jsonld-schema", 'JSON-LD の "keywords" に1件以上のタグを指定してください。');
+        }
+      } catch (err) {
+        addError("meta-jsonld-syntax", `JSON-LD の構文エラー: ${err.message}`);
       }
     }
   }
