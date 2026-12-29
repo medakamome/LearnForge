@@ -20,7 +20,8 @@ const ALLOWED_EXTERNAL_STYLE_HOSTS = new Set([
 ]);
 
 const ALLOWED_THEMES = new Set(["editorial", "explorable", "blueprint"]);
-const ALLOWED_PROFILES = new Set(["tech", "humanities-social"]);
+const ALLOWED_PROFILES = new Set(["tech", "humanities-social", "business", "science", "practical"]);
+const ALLOWED_DENSITIES = new Set(["digest", "standard", "deep"]);
 const ALLOWED_SOURCE_TYPES = new Set(["article", "topic-research"]);
 const ISO_DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -178,7 +179,10 @@ function lintHtmlFile(htmlPath) {
     addError("meta-theme-invalid", `learnforge:theme の値が不正です: "${metaMap.get("learnforge:theme")}"（editorial / explorable / blueprint）。`);
   }
   if (metaMap.has("learnforge:profile") && !ALLOWED_PROFILES.has(metaMap.get("learnforge:profile"))) {
-    addError("meta-profile-invalid", `learnforge:profile の値が不正です: "${metaMap.get("learnforge:profile")}"（tech / humanities-social）。`);
+    addError("meta-profile-invalid", `learnforge:profile の値が不正です: "${metaMap.get("learnforge:profile")}"（tech / humanities-social / business / science / practical）。`);
+  }
+  if (metaMap.has("learnforge:density") && !ALLOWED_DENSITIES.has(metaMap.get("learnforge:density"))) {
+    addError("meta-density-invalid", `learnforge:density の値が不正です: "${metaMap.get("learnforge:density")}"（digest / standard / deep）。`);
   }
   if (metaMap.has("learnforge:source-type") && !ALLOWED_SOURCE_TYPES.has(metaMap.get("learnforge:source-type"))) {
     addError("meta-source-type-invalid", `learnforge:source-type の値が不正です: "${metaMap.get("learnforge:source-type")}"（article / topic-research）。`);

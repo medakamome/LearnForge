@@ -10,6 +10,7 @@
 <meta name="keywords" content="タグ1, タグ2, タグ3, タグ4">
 <meta name="learnforge:theme" content="editorial">
 <meta name="learnforge:profile" content="tech">
+<meta name="learnforge:density" content="standard">
 <meta name="learnforge:category" content="AI開発">
 <meta name="learnforge:source-type" content="article">
 <meta name="learnforge:date" content="2026-12-29">
@@ -49,6 +50,11 @@
     },
     {
       "@type": "PropertyValue",
+      "name": "learnforge:density",
+      "value": "standard"
+    },
+    {
+      "@type": "PropertyValue",
       "name": "learnforge:sourceType",
       "value": "article"
     }
@@ -59,7 +65,8 @@
 <!--
   フィールド指針:
   - learnforge:theme      : "editorial" | "explorable" | "blueprint"
-  - learnforge:profile    : "tech" | "humanities-social"
+  - learnforge:profile    : "tech" | "humanities-social" | "business" | "science" | "practical"
+  - learnforge:density    : "digest" | "standard" | "deep"
   - learnforge:sourceType : "article"（article-ingest由来）| "topic-research"（topic-research由来）
   - datePublished / learnforge:date : YYYY-MM-DD（topic-research の場合は調査基準日、article-ingest の場合は生成日）
   - isBasedOn             : URL が無いテキスト/画像入力の場合は url を省略し name のみ記載可。

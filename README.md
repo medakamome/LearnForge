@@ -40,7 +40,7 @@ LearnForge/
    - **`topic-research`**（テーマや最新動向を調べる場合）
      一次情報や複数出典を収集・突合し、調査基準日・出典ID（`[S1]`, `[S2]` 等）・事実と解釈の区別を備えた `articles/YYYY-MM-DD_<slug>/source.md` を作成します。
 2. **`concept-architect`**
-   `docs/LEARNER_PROFILE.md` と `docs/DESIGN.md` を参照し、ジャンルプロファイル（`tech` / `humanities-social`）、最適なデザインテーマ、図解・アニメーション・UI部品の採否を `plan.md` に設計します。
+   `docs/LEARNER_PROFILE.md` と `docs/DESIGN.md` を参照し、ジャンルプロファイル（`tech` / `humanities-social` / `business` / `science` / `practical`）、情報密度モード（`digest` / `standard` / `deep`）、最適なデザインテーマ、図解・アニメーション・UI部品の採否を `plan.md` に設計します。
 3. **`html-visual-forge`**
    `plan.md` と `source.md` に基づき、単一完結の `index.html` を生成します。
 4. **`html-verify`**
@@ -121,10 +121,14 @@ LearnForge/
   EU AI Act の最新状況と主要プレイヤーの立場を調べて、解説HTMLにまとめてください。
   ```
 
-- **テーマや切り口を指定したい場合**
+- **テーマ・密度モード・切り口を指定したい場合**
 
   ```text
-  〇〇のアーキテクチャについて調べて、blueprint テーマで構造図を中心に解説HTMLにしてください。
+  〇〇のアーキテクチャについて調べて、blueprint テーマ・deep モードで構造図を中心に解説HTMLにしてください。
+  ```
+
+  ```text
+  この記事を3分で把握できるように digest モードで解説HTMLにしてください: <URL>
   ```
 
 ### 出力ファイル

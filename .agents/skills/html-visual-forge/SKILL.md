@@ -29,7 +29,8 @@ description: >-
 ### 1. 単一ファイル完結・オフライン動作・構造化メタデータ
 - HTML / CSS（`<style>`） / JavaScript（`<script>`）をすべて1つの `index.html` に収める。
 - 外部JS/CSSフレームワークには依存しない。日本語の美しさを高める Google Fonts（`Shippori Mincho` / `Noto Sans JP` / `JetBrains Mono`、`display=swap`）はプログレッシブに読み込み、オフライン時も OS 標準の上質フォント（`BIZ UDPMincho` / `BIZ UDPGothic` / `Cascadia Mono` 等）へ崩れなくフォールバックさせること。
-- **構造化メタデータの埋め込み**：`docs/templates/head-meta.html` に従い、`<head>` 内に `<meta name="description">`, `<meta name="keywords">`, `<meta name="learnforge:*">`（`theme` / `profile` / `category` / `source-type` / `date`）および Schema.org 準拠の JSON-LD（`<script type="application/ld+json">`）を必ず出力する（ローカルパス等の機密情報は含めない）。
+- **構造化メタデータの埋め込み**：`docs/templates/head-meta.html` に従い、`<head>` 内に `<meta name="description">`, `<meta name="keywords">`, `<meta name="learnforge:*">`（`theme` / `profile` / `density` / `category` / `source-type` / `date`）および Schema.org 準拠の JSON-LD（`<script type="application/ld+json">`）を必ず出力する（ローカルパス等の機密情報は含めない）。
+- **情報密度モードの遵守**：`plan.md` で選ばれた密度モード（`digest` / `standard` / `deep`）に従う。特に `digest` では要点3〜5個と最大1枚の表/静止図解に絞り、冗長な背景説明や不要なアニメーションを入れない。
 
 ### 2. テーマ規約と日本語組版の忠実な適用
 - `plan.md` で選ばれたテーマ（`editorial` / `explorable` / `blueprint`）のカラー変数、背景パターン、タイポグラフィ、ボーダー質感を `docs/DESIGN.md` に沿って実装する。
