@@ -18,6 +18,9 @@
 4. **`html-verify`**（`.agents/skills/html-verify/SKILL.md`）
    - 静的リンター（`node scripts/lint-html.mjs`）による機械チェック、`source.md` との内容・出典整合性チェック、およびブラウザ実機でのレイアウト・JSエラー・UI動作確認を行い、問題があれば自己修正してから完了報告する。
 
+## 既存記事の差分改訂（部分アップデート）
+すでに生成済みの `articles/YYYY-MM-DD_<slug>/` に対して、最新動向の追記・テーマや密度モードの変更・図解追加・文章やUIの微調整を行う場合は、**`article-revise`**（`.agents/skills/article-revise/SKILL.md`）を使用する。変更範囲に応じて最小限のステップだけを再実行し、最後は必ず `html-verify` を通す。
+
 ## 基本原則
 - **原則ドキュメントを正とする**：解説の粒度・トーンは `docs/LEARNER_PROFILE.md`、デザイン・UI規約は `docs/DESIGN.md` に厳密に従う。
 - **表現手段は必要最小限で選ぶ**：図解やアニメーションを載せることを目的にしない。記事の性質に応じて、文章・比較表・静止図解・アニメーションのうち最も理解しやすい表現だけを選ぶ。

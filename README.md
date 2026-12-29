@@ -29,7 +29,8 @@ LearnForge/
         ├── topic-research/SKILL.md    # 1b. テーマ・最新動向の複数出典リサーチ (source.md)
         ├── concept-architect/SKILL.md # 2. テーマ選定・表現手法と構成の設計 (plan.md)
         ├── html-visual-forge/SKILL.md # 3. 単一ファイル完結HTMLの生成 (index.html)
-        └── html-verify/SKILL.md       # 4. 静的チェック・出典整合性・ブラウザ実機検証ゲート
+        ├── html-verify/SKILL.md       # 4. 静的チェック・出典整合性・ブラウザ実機検証ゲート
+        └── article-revise/SKILL.md    # 既存記事の差分アップデート・部分改訂
 ```
 
 ## パイプラインの流れ
@@ -129,6 +130,22 @@ LearnForge/
 
   ```text
   この記事を3分で把握できるように digest モードで解説HTMLにしてください: <URL>
+  ```
+
+### 3. 既存記事を差分アップデート・部分改訂する（`article-revise`）
+
+生成済みの記事ディレクトリ（`articles/YYYY-MM-DD_<slug>/`）を指定して、ゼロから作り直さずに部分更新できます。
+
+- **最新動向の追記・データ更新**
+
+  ```text
+  articles/2026-12-28_nyc-mayor-mamdani-policy-review に直近の動きを追記して更新してください。
+  ```
+
+- **テーマ・密度モード・図解の変更**
+
+  ```text
+  articles/2026-12-29_history-of-philosophy を digest モードにして、年表の静止図解を中心に再構成してください。
   ```
 
 ### 出力ファイル
