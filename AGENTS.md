@@ -16,7 +16,7 @@
 3. **`html-visual-forge`**（`.agents/skills/html-visual-forge/SKILL.md`）
    - 設計図と `docs/DESIGN.md` に基づき、ビルド不要・オフライン動作する単一HTML（`articles/YYYY-MM-DD_<slug>/index.html`）を生成する。
 4. **`html-verify`**（`.agents/skills/html-verify/SKILL.md`）
-   - 生成したHTMLをブラウザで実際に開き、レイアウト崩れ・JSエラーに加え、採用した図解や操作UIの動作を検証し、問題があれば自己修正してから完了報告する。
+   - 静的リンター（`node scripts/lint-html.mjs`）による機械チェック、`source.md` との内容・出典整合性チェック、およびブラウザ実機でのレイアウト・JSエラー・UI動作確認を行い、問題があれば自己修正してから完了報告する。
 
 ## 基本原則
 - **原則ドキュメントを正とする**：解説の粒度・トーンは `docs/LEARNER_PROFILE.md`、デザイン・UI規約は `docs/DESIGN.md` に厳密に従う。

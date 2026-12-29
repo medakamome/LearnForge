@@ -16,14 +16,19 @@ LearnForge/
 ├── AGENTS.md                          # エージェント運用ルール・4段階パイプライン定義
 ├── docs/
 │   ├── DESIGN.md                      # 3テーマのデザイン規約・タイポグラフィ・UI基準
-│   └── LEARNER_PROFILE.md             # 読解・解説の粒度、構成、多言語翻訳・文章品質ルール
+│   ├── LEARNER_PROFILE.md             # 読解・解説の粒度、構成、多言語翻訳・文章品質ルール
+│   └── templates/                     # 単一HTMLへインライン展開する基準リファレンス
+│       ├── theme-tokens.css           # 3テーマの公式トークン・和文組版・印刷CSS
+│       └── tooltip-ui.html            # 専門用語ツールチップ＋ON/OFFトグル基準実装
+├── scripts/
+│   └── lint-html.mjs                  # 生成HTMLの機械的静的チェックスクリプト（依存ゼロ）
 └── .agents/
     └── skills/
         ├── article-ingest/SKILL.md    # 1a. 記事（URL/本文/画像）の取得・構造化メモ抽出 (source.md)
         ├── topic-research/SKILL.md    # 1b. テーマ・最新動向の複数出典リサーチ (source.md)
         ├── concept-architect/SKILL.md # 2. テーマ選定・表現手法と構成の設計 (plan.md)
         ├── html-visual-forge/SKILL.md # 3. 単一ファイル完結HTMLの生成 (index.html)
-        └── html-verify/SKILL.md       # 4. ブラウザ実機検証・自己修正ゲート
+        └── html-verify/SKILL.md       # 4. 静的チェック・出典整合性・ブラウザ実機検証ゲート
 ```
 
 ## パイプラインの流れ
@@ -38,7 +43,7 @@ LearnForge/
 3. **`html-visual-forge`**
    `plan.md` と `source.md` に基づき、単一完結の `index.html` を生成します。
 4. **`html-verify`**
-   生成した `index.html` を実際のブラウザでレンダリングし、PC/モバイル表示・SVG文字重なり・JSエラー・UI操作を検証して自己修正します。
+   `node scripts/lint-html.mjs` による機械的な静的チェック、`source.md` との内容・出典整合性チェック、および実際のブラウザ描画による PC/モバイル表示・SVG文字重なり・JSエラー・UI操作検証を行い、問題があれば自己修正します。
 
 ## デザインテーマ
 

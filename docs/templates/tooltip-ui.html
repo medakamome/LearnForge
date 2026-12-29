@@ -1,0 +1,297 @@
+<!-- =========================================================================
+     LearnForge Term Tooltip + Header ON/OFF Toggle Reference
+     - plan.md で「専門用語ツールチップ」を採用した記事のみインライン展開する。
+     - 以下の CSS / HTML / JS を対象 index.html 内の適切な位置に組み込むこと。
+     ========================================================================= -->
+
+<!-- 1. CSS（<style> 内に配置） -->
+<style>
+  .tooltip-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .tooltip-toggle-btn:hover {
+    background: var(--bg-subtle);
+  }
+
+  .tooltip-toggle-btn:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  .tooltip-toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--accent-secondary);
+    color: #FFFFFF;
+  }
+
+  .tooltip-toggle-btn[aria-pressed="false"] .tooltip-toggle-pill {
+    background: var(--text-muted);
+  }
+
+  /* 本文中の専門用語マークアップ */
+  .term {
+    border-bottom: 1.5px dashed var(--accent-primary);
+    cursor: help;
+    padding-bottom: 1px;
+    border-radius: 2px;
+  }
+
+  .term::after {
+    content: "?";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-left: 3px;
+    border-radius: 50%;
+    background: var(--accent-primary-soft);
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    vertical-align: super;
+    line-height: 1;
+  }
+
+  .term:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* OFF 時は視覚ノイズも一括で消す */
+  body.tooltips-off .term {
+    border-bottom: none;
+    cursor: auto;
+    padding-bottom: 0;
+  }
+
+  body.tooltips-off .term::after {
+    display: none;
+  }
+
+  /* フローティング・ポップオーバー */
+  .tooltip-popover {
+    position: fixed;
+    z-index: 9999;
+    max-width: min(340px, calc(100vw - 24px));
+    padding: 12px 14px;
+    border-radius: var(--radius-md, 10px);
+    background: var(--bg-card, #FFFFFF);
+    border: 1px solid var(--border-strong, #CBD5E1);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+    color: var(--text-main);
+    font-size: 13.5px;
+    line-height: 1.65;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+  }
+
+  .tooltip-popover.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .tooltip-popover-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .tooltip-popover-title {
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .tooltip-popover-orig {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .tooltip-popover-body {
+    margin: 0;
+    color: var(--text-sub);
+  }
+</style>
+
+<!-- 2. HTML（ヘッダーのユーティリティバーにトグル、</body> 直前にポップオーバーを配置） -->
+<button
+  type="button"
+  id="tooltipToggle"
+  class="tooltip-toggle-btn no-print"
+  aria-pressed="true"
+  aria-label="専門用語ツールチップの表示を切り替え"
+>
+  <span>用語ツールチップ</span>
+  <span id="tooltipToggleState" class="tooltip-toggle-pill">ON</span>
+</button>
+
+<!-- 本文中の使用例（必ず tabindex="0" と data-term を付与）:
+  <span class="term" tabindex="0" data-term="MCP">MCP</span>
+-->
+
+<div
+  id="tooltipPopover"
+  class="tooltip-popover no-print"
+  role="tooltip"
+  aria-hidden="true"
+>
+  <div class="tooltip-popover-head">
+    <span id="popTitle" class="tooltip-popover-title"></span>
+    <span id="popOrig" class="tooltip-popover-orig"></span>
+  </div>
+  <p id="popBody" class="tooltip-popover-body"></p>
+</div>
+
+<!-- 3. JS（</body> 直前の <script> 内に配置） -->
+<script>
+  (() => {
+    const TERM_DICT = {
+      "MCP": {
+        orig: "Model Context Protocol",
+        desc: "LLMと外部ツール・データソースを標準化された形式で接続するためのプロトコル。"
+      }
+    };
+
+    const tooltipToggle = document.getElementById("tooltipToggle");
+    const tooltipToggleState = document.getElementById("tooltipToggleState");
+    const popover = document.getElementById("tooltipPopover");
+    const popTitle = document.getElementById("popTitle");
+    const popOrig = document.getElementById("popOrig");
+    const popBody = document.getElementById("popBody");
+
+    if (!tooltipToggle || !popover) return;
+
+    let tooltipsEnabled = true;
+    let activeTermEl = null;
+
+    function hideTooltip() {
+      popover.classList.remove("is-visible");
+      popover.setAttribute("aria-hidden", "true");
+      activeTermEl = null;
+    }
+
+    function positionTooltip(targetEl) {
+      const rect = targetEl.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+      const margin = 12;
+
+      let left = rect.left + rect.width / 2 - popRect.width / 2;
+      if (left < margin) left = margin;
+      if (left + popRect.width > window.innerWidth - margin) {
+        left = window.innerWidth - popRect.width - margin;
+      }
+
+      let top = rect.top - popRect.height - 10;
+      if (top < margin) {
+        top = rect.bottom + 10;
+      }
+      if (top + popRect.height > window.innerHeight - margin) {
+        top = Math.max(margin, window.innerHeight - popRect.height - margin);
+      }
+
+      popover.style.left = Math.round(left) + "px";
+      popover.style.top = Math.round(top) + "px";
+    }
+
+    function showTooltip(targetEl) {
+      if (!tooltipsEnabled) return;
+      const key = targetEl.getAttribute("data-term");
+      const entry = TERM_DICT[key];
+      if (!entry) return;
+
+      activeTermEl = targetEl;
+      popTitle.textContent = key;
+      popOrig.textContent = entry.orig || "";
+      popBody.textContent = entry.desc || "";
+
+      popover.classList.add("is-visible");
+      popover.setAttribute("aria-hidden", "false");
+      positionTooltip(targetEl);
+    }
+
+    tooltipToggle.addEventListener("click", () => {
+      tooltipsEnabled = !tooltipsEnabled;
+      document.body.classList.toggle("tooltips-off", !tooltipsEnabled);
+      tooltipToggle.setAttribute("aria-pressed", tooltipsEnabled ? "true" : "false");
+      if (tooltipToggleState) {
+        tooltipToggleState.textContent = tooltipsEnabled ? "ON" : "OFF";
+      }
+      if (!tooltipsEnabled) {
+        hideTooltip();
+      }
+    });
+
+    document.querySelectorAll(".term[data-term]").forEach((el) => {
+      el.addEventListener("mouseenter", () => showTooltip(el));
+      el.addEventListener("mouseleave", () => {
+        if (activeTermEl === el) hideTooltip();
+      });
+      el.addEventListener("focus", () => showTooltip(el));
+      el.addEventListener("blur", () => {
+        if (activeTermEl === el) hideTooltip();
+      });
+      el.addEventListener("click", (e) => {
+        if (!tooltipsEnabled) return;
+        e.stopPropagation();
+        if (activeTermEl === el && popover.classList.contains("is-visible")) {
+          hideTooltip();
+        } else {
+          showTooltip(el);
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (activeTermEl && !e.target.closest(".term")) {
+        hideTooltip();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        hideTooltip();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (activeTermEl && popover.classList.contains("is-visible")) {
+        positionTooltip(activeTermEl);
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (activeTermEl && popover.classList.contains("is-visible")) {
+        positionTooltip(activeTermEl);
+      }
+    });
+  })();
+</script>

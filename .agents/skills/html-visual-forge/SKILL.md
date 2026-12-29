@@ -12,8 +12,13 @@ description: >-
 ## 事前読み込み（必須）
 1. `docs/DESIGN.md`
 2. `docs/LEARNER_PROFILE.md`
-3. `articles/YYYY-MM-DD_<slug>/source.md`
-4. `articles/YYYY-MM-DD_<slug>/plan.md`
+3. `docs/templates/theme-tokens.css`（選定テーマのカラートークン・和文組版・印刷CSSの基準リファレンス）
+4. `docs/templates/tooltip-ui.html`（`plan.md` でツールチップを採用する場合のみ参照）
+5. `articles/YYYY-MM-DD_<slug>/source.md`
+6. `articles/YYYY-MM-DD_<slug>/plan.md`
+
+> [!NOTE]
+> `docs/templates/` の内容は必ず生成先の単一 `index.html` 内にインライン展開して使うこと（外部ファイル参照にしない）。
 
 ## 出力先
 `articles/YYYY-MM-DD_<slug>/index.html`
