@@ -35,11 +35,11 @@ description: >-
   3. 構成や図解の変更が必要なら `plan.md` を更新する。
   4. `index.html` の該当箇所・出典一覧・`<head>` 構造化メタデータ（`learnforge:date`、JSON-LD の `dateModified` / `isBasedOn` 等）を同期更新する。
 
-### パターン B：テーマ・情報密度モード・構成・表現手法の変更（`plan` → `html`）
-- **例**：「テーマを `blueprint` に変更して」「`digest` モードに作り直して」「第2章に静止SVG図解を追加して」「ツールチップを追加して」
+### パターン B：テーマ・情報密度モード・展開スタイル・構成・表現手法の変更（`plan` → `html`）
+- **例**：「テーマを `blueprint` に変更して」「`digest` モードに作り直して」「読み物スタイル（`narrative`）に書き直して」「第2章に静止SVG図解を追加して」「ツールチップを追加して」
 - **手順**：
   1. `source.md` の事実は原則そのまま維持する。
-  2. `plan.md` のジャンルプロファイル・情報密度モード・テーマID・表現手法の採否・セクション設計を更新する。
+  2. `plan.md` のジャンルプロファイル・情報密度モード・テーマID・展開スタイル（`structured` / `narrative`）・表現手法の採否・セクション設計を更新する（`narrative` へ変更する場合は `docs/WRITING_NARRATIVE.md` を参照する）。
   3. `docs/DESIGN.md` と `docs/templates/` に沿って `index.html` を再構成または部分更新し、`<head>` の構造化メタデータ（`learnforge:theme` / `profile` / `density` / JSON-LD）を同期する。
 
 ### パターン C：文章推敲・レイアウト／UIの局所調整（`html` のみ）
